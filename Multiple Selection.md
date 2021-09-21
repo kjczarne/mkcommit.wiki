@@ -2,6 +2,11 @@
 
 When using `ask(one_or_more=some_list)` with a list of values a list will be displayed where you can select more than one value using a TAB key.
 
+## Types of multiple selection
+
+- `ask(one_or_more=some_list)` - checklist-style, use TAB to select/deselect, Enter to confirm.
+- `ask(one_of=some_list)` - single-choice list style, use Enter to confirm selection.
+
 ## Combining input from multiple selection
 
 A common use-case would be creating a combination of comma-separated keywords, e.g. `feat, fix: some commit message`. If you're working with a standard list of keywords you can use the `CommaSeparatedList` class to mush them into a consistent commit message:

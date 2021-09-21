@@ -17,3 +17,5 @@ if __name__ == "__main__":
 ```
 
 The above will use VSCode editor to provide the long-body commit message.
+
+**This functionality is not very stable yet, so use it with care**.

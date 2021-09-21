@@ -34,7 +34,7 @@ if __name__ == "__main__":
     to_stdout(c)
 ```
 
-## Proposing Suites
+## Creating and Proposing Suites
 
 When you want to propose a new suite, open a GitHub issue. In general a suite should define two functions:
 
