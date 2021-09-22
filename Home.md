@@ -14,6 +14,7 @@ Check out the [README](https://github.com/kjczarne/mkcommit/blob/master/README.m
 
 ## ToC
 
+- [Configuration](https://github.com/kjczarne/mkcommit/wiki/Configuration) - describes how to create and manage Python config files.
 - [Validators](https://github.com/kjczarne/mkcommit/wiki/Multiple-Selection) - lists all available validators, how to use them and how to create your own.
 - [Multiple Selection](https://github.com/kjczarne/mkcommit/wiki/Multiple-Selection) - describes how to handle `Keyword` lists and other arbitrary objects with `CommaSeparatedList`.
 - [Suites](https://github.com/kjczarne/mkcommit/wiki/Multiple-Selection) - describes how to prepare your own reusable suites that can be shared between projects. Also describes how to use the built-in `semantic` suite.
