@@ -10,12 +10,13 @@ from mkcommit.suites import semantic
 
 author = Author.from_git()
 
-c = CommitMessage(
-    f"{author.name} | {semantic.default_short()}"
-)
+def commit():
+    return CommitMessage(
+        f"{author.name} | {semantic.default_short()}"
+    )
 
 if __name__ == "__main__":
-    to_stdout(c)
+    to_stdout(commit())
 ```
 
 `Author` has a `from_git()` method that can be used to automatically create author information based on `git config`.

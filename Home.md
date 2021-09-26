@@ -26,5 +26,6 @@ Check out the [README](https://github.com/kjczarne/mkcommit/blob/master/README.m
 - [Semantic commits](https://github.com/kjczarne/mkcommit/blob/master/test/res/example.semantic.mkcommit.py)
 - [Custom commit templates](https://github.com/kjczarne/mkcommit/blob/master/test/res/example.mkcommit.py)
 - [Handling comma-separated lists](https://github.com/kjczarne/mkcommit/blob/master/test/res/example.commas.mkcommit.py)
+- [Implementing a Git Hook](https://github.com/kjczarne/mkcommit/blob/master/test/res/example.hook.mkcommit.py)
 - [Using the default editor for longer commit messages](https://github.com/kjczarne/mkcommit/blob/master/test/res/example.editor.mkcommit.py)
 - [Interacting with Git directly](https://github.com/kjczarne/mkcommit/blob/master/test/res/example.fromgit.mkcommit.py)

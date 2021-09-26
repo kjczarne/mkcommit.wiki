@@ -20,10 +20,11 @@ A built-in _semantic commit_ suite can be used:
 from mkcommit import CommitMessage, to_stdout
 from mkcommit.suites import semantic
 
-c = CommitMessage(semantic.default_short())
+def commit():
+    return CommitMessage(semantic.default_short())
 
 if __name__ == "__main__":
-    to_stdout(c)
+    to_stdout(commit())
 ```
 
 Put this at the root of your repo or in any of the supported locations.
@@ -46,27 +47,29 @@ keywords = [
     ),
 ]
 
-keyword = ask("Keyword", one_of=keywords)
-ticket_number = ask("Ticket number")
-first_line = ask("Short commit message")
-extended_message = ask("Long commit message")
+def commit():
+    keyword = ask("Keyword", one_of=keywords)
+    ticket_number = ask("Ticket number")
+    first_line = ask("Short commit message")
+    extended_message = ask("Long commit message")
 
-c = CommitMessage(
-    f"[{ticket_number}] {keyword.keyword}: {first_line}",
-    extended_message
-)
+    return CommitMessage(
+        f"[{ticket_number}] {keyword.keyword}: {first_line}",
+        extended_message
+    )
 
 if __name__ == "__main__":
-    to_stdout(c)
+    to_stdout(commit()))
 ```
 
 The above example shows a treasure-trove of configuration options:
 
 - `Keyword` - can be used to create selection lists of keywords
+- `commit` - wraps the creation of a `CommitMessage` into a function. This is more useful than direct creation of the `CommitMessage` object, since we can make the interactive less eager in contexts that don't require the interactive session, e.g. creating a [`mkcommit`-based Git Hook](https://github.com/kjczarne/mkcommit/wiki/Hooks)
 - `ask` - the main prompt function using `InquirerPy` at the back-end. It consists of the following modes:
   - Bare - e.g. `ask("blah")` asks for direct textual input.
   - `one_of` - asks the user to select one value from a list.
   - `one_or_more` - asks the user to select at least one value from a list.
   - `yes_no` - asks the user a yes/no question.
 - `CommitMessage` - consists of two fields, the first one is the first-line commit message that will appear directly in `git log` and the second field is an extended commit message (usually optional).
-- `to_stdout(c)` at the very end specifies the default behavior when the script is ran directly instead of with `mkcommit`. This is optional if you only intend to use the `mkcommit` command and do not wish to ever trigger the script directly.
+- `to_stdout(commit())` at the very end specifies the default behavior when the script is ran directly instead of with `mkcommit`. This is optional if you only intend to use the `mkcommit` command and do not wish to ever trigger the script directly.

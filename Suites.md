@@ -10,10 +10,11 @@ The most basic example creates a default short commit message which consists of 
 from mkcommit import CommitMessage, to_stdout
 from mkcommit.suites import semantic
 
-c = CommitMessage(semantic.default_short())
+def commit():
+    return CommitMessage(semantic.default_short())
 
 if __name__ == "__main__":
-    to_stdout(c)
+    to_stdout(commit())
 ```
 
 You can mix and match with the building blocks, for example a message with longer length allowed:
@@ -23,15 +24,16 @@ from mkcommit import CommitMessage, to_stdout, CommaSeparatedList, ask
 from mkcommit.validators import max_len
 from mkcommit.suites import semantic
 
-keywords = CommaSeparatedList(*semantic.ask_keywords())
-short = ask("Short commit message: ", check=max_len(70))
+def commit():
+    keywords = CommaSeparatedList(*semantic.ask_keywords())
+    short = ask("Short commit message: ", check=max_len(70))
 
-c = CommitMessage(
-    f"{keywords}: {short}"
-)
+    return CommitMessage(
+        f"{keywords}: {short}"
+    )
 
 if __name__ == "__main__":
-    to_stdout(c)
+    to_stdout(commit())
 ```
 
 ## Creating and Proposing Suites
