@@ -11,28 +11,22 @@ Because this is a completely different paradigm of operation, apart from `commit
 
 ## Example with Semantic Commits
 
-Existing suites like `mkcommit.suites.semantic` have a built-in set of `pre_commit` validators. The pattern you should be using is raising a `ValidationFailedException` each time the commit message fails to comply with some particular rule:
+Existing suites like `mkcommit.suites.semantic` have a built-in set of `pre_commit` validators.
 
 ```python
-from mkcommit import CommitMessage, to_stdout, ValidationFailedException
+from mkcommit import CommitMessage, to_stdout
 from mkcommit.suites import semantic
 
 def commit():
     return CommitMessage(semantic.default_short())
 
 def pre_commit(msg: CommitMessage):
-    if not semantic.is_semantic(msg.first_line):
-        raise ValidationFailedException(
-            "The commit message is not a valid Semantic Commit message"
-        )
-    if not semantic.has_short_commit_msg_proper_length(msg.first_line):
-        raise ValidationFailedException(
-            "The description following the Semantic Commit keyword is "
-            "too long. Should be at most 55 characters long."
-        )
+    semantic.is_semantic(msg.first_line)
+    semantic.has_short_commit_msg_proper_length(msg.first_line)
 
 if __name__ == "__main__":
     to_stdout(commit())
+
 ```
 
 - `semantic.is_semantic()` simply checks whether the provided message is in the form of `{keyword}({scope}): {description}`.
@@ -40,17 +34,23 @@ if __name__ == "__main__":
 
 ## Extended example
 
-As always, you can use existing building blocks (validators in particular) to define your own validation steps for externally-fed commit messages in the `pre_commit` definition:
+As always, you can use existing building blocks (validators in particular) to define your own validation steps for externally-fed commit messages in the `pre_commit` definition. The pattern you should be using is raising a `ValidationFailedException` each time the commit message fails to comply with some particular rule:
 
 ```python
 from mkcommit import CommitMessage, to_stdout, ask, ValidationFailedException
 from mkcommit.validators import validate_initials, matches
 
 def initials_are_two_letter(s: str) -> bool:
-    return validate_initials(2, 2)(s)
+    if not validate_initials(2, 2)(s):
+        raise ValidationFailedException("initials")
+    else:
+        return True
 
 def something_matches_blah(s: str) -> bool:
-    return matches(r"blah")(s)
+    if not matches(r"blah")(s):
+        raise ValidationFailedException("something")
+    else:
+        return True
 
 def commit() -> CommitMessage:
     initials = ask("Your initials: ", check=initials_are_two_letter)
@@ -61,13 +61,8 @@ def commit() -> CommitMessage:
 
 def pre_commit(commit_message: CommitMessage):
     initials, something = commit_message.first_line.split(" | ")
-    initials_comply = initials_are_two_letter(initials)
-    something_complies = something_matches_blah(something)
-
-    if not initials_comply:
-        raise ValidationFailedException("initials")
-    if not something_complies:
-        raise ValidationFailedException("something")
+    initials_are_two_letter(initials)
+    something_matches_blah(something)
 
 if __name__ == "__main__":
     to_stdout(commit())
@@ -83,4 +78,4 @@ When `mkcommit` is called with `-x "some commit message"` argument, the provided
 mkcommit -x "$(cat ./.git/COMMIT_EDITMSG)"
 ```
 
-This will load the contents of the `COMMIT_EDITMSG` file where the commit message is stored
+This will load the contents of the `COMMIT_EDITMSG` file where the commit message is stored, create a `CommitMessage` instance from raw input and feed this instance to the `pre_commit` function.
