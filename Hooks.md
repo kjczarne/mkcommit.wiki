@@ -7,11 +7,11 @@ A slightly more complex situation is when you want to:
 
 For this purpose standard Git Hooks could be used but for convenience we've created a way for you to run `mkcommit` as a hook.
 
-Because this is a completely different paradigm of operation, apart from `commit` function you will have to define a separate `pre_commit` function to define how you want to validate textual commit messages.
+Because this is a completely different paradigm of operation, apart from `commit` function you will have to define a separate `on_commit` function to define how you want to validate textual commit messages.
 
 ## Example with Semantic Commits
 
-Existing suites like `mkcommit.suites.semantic` have a built-in set of `pre_commit` validators.
+Existing suites like `mkcommit.suites.semantic` have a built-in set of `on_commit` validators.
 
 ```python
 from mkcommit import CommitMessage, to_stdout
@@ -20,7 +20,7 @@ from mkcommit.suites import semantic
 def commit():
     return CommitMessage(semantic.default_short())
 
-def pre_commit(msg: CommitMessage):
+def on_commit(msg: CommitMessage):
     semantic.is_semantic(msg.first_line)
     semantic.has_short_commit_msg_proper_length(msg.first_line)
 
@@ -34,7 +34,7 @@ if __name__ == "__main__":
 
 ## Extended example
 
-As always, you can use existing building blocks (validators in particular) to define your own validation steps for externally-fed commit messages in the `pre_commit` definition. The pattern you should be using is raising a `ValidationFailedException` each time the commit message fails to comply with some particular rule:
+As always, you can use existing building blocks (validators in particular) to define your own validation steps for externally-fed commit messages in the `on_commit` definition. The pattern you should be using is raising a `ValidationFailedException` each time the commit message fails to comply with some particular rule:
 
 ```python
 from mkcommit import CommitMessage, to_stdout, ask, ValidationFailedException
@@ -59,7 +59,7 @@ def commit() -> CommitMessage:
         f"{initials} | {something}"
     )
 
-def pre_commit(commit_message: CommitMessage):
+def on_commit(commit_message: CommitMessage):
     initials, something = commit_message.first_line.split(" | ")
     initials_are_two_letter(initials)
     something_matches_blah(something)
@@ -68,11 +68,11 @@ if __name__ == "__main__":
     to_stdout(commit())
 ```
 
-In the example above, `pre_commit` provides a validation procedure for a commit message that will be provided through the command line as input. Note how the two functions: `initials_are_two_letter` and `something_matches_blah` reuse the validation logic between the `commit` and `pre_commit` definition. This pattern is strongly encouraged.
+In the example above, `on_commit` provides a validation procedure for a commit message that will be provided through the command line as input. Note how the two functions: `initials_are_two_letter` and `something_matches_blah` reuse the validation logic between the `commit` and `on_commit` definition. This pattern is strongly encouraged.
 
 ## Using `mkcommit` as a Git Hook
 
-When `mkcommit` is called with `-x "some commit message"` argument, the provided commit message will be fed into `pre_commit` function and validated according to your own definition of `pre_commit`. Hence you can simply add the following call to the `commit-msg` Git Hook script in `.git/hooks`.
+When `mkcommit` is called with `-x "some commit message"` argument, the provided commit message will be fed into `on_commit` function and validated according to your own definition of `on_commit`. Hence you can simply add the following call to the `commit-msg` Git Hook script in `.git/hooks`.
 
 1. Create or open the exisitng `./.git/hooks/commit-msg` hook in your repo.
 2. Append the `mkcommit` hook call to the end of the file:
@@ -96,4 +96,4 @@ When `mkcommit` is called with `-x "some commit message"` argument, the provided
 
 ### How it works
 
-`mkcommit -x "$(cat $1)"` command will load the contents of the `COMMIT_EDITMSG` file (the path is under `$1` in the `commit-msg` hook) where the commit message is stored, create a `CommitMessage` instance from raw input and feed this instance to the `pre_commit` function.
+`mkcommit -x "$(cat $1)"` command will load the contents of the `COMMIT_EDITMSG` file (the path is under `$1` in the `commit-msg` hook) where the commit message is stored, create a `CommitMessage` instance from raw input and feed this instance to the `on_commit` function.

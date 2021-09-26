@@ -82,9 +82,9 @@ The above example shows a treasure-trove of configuration options:
 - STDOUT - for `mkcommit -s`. As default, but instead of running `git commit -m` it just prints the assembled commit message.
 - Clipboard - for `mkcommit -c`. As default, but instead of running `git commit -m` it just copies the assembled commit message to the clipboard.
 - STDOUT + Clipboard - for `mkcommit -s -c`. It prints and copies the commit message at the same time.
-- Hook - for `mkcommit -x "some commit msg"`. Validates `"some commit msg"` by finding the `pre_commit(msg)` function in the `*.mkcommit.py` file. This mode should be used when `pre_commit(msg)` is implemented in your `*.mkcommit.py` file and used with an externally fed commit message. Using this mode does not trigger the interactive `commit()` procedure.
+- Hook - for `mkcommit -x "some commit msg"`. Validates `"some commit msg"` by finding the `on_commit(msg)` function in the `*.mkcommit.py` file. This mode should be used when `on_commit(msg)` is implemented in your `*.mkcommit.py` file and used with an externally fed commit message. Using this mode does not trigger the interactive `commit()` procedure.
 
 Hence the `*.mkcommit.py` file to be valid should contain:
 
 - `commit()` function definition that returns a `CommitMessage` instance.
-- `pre_commit(msg)` (optional) function definition if hook mode will be used. This function should accept a `CommitMessage` instance as an argument.
+- `on_commit(msg)` (optional) function definition if hook mode will be used. This function should accept a `CommitMessage` instance as an argument.

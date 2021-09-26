@@ -18,7 +18,7 @@ Check out the [README](https://github.com/kjczarne/mkcommit/blob/master/README.m
 - [Validators](https://github.com/kjczarne/mkcommit/wiki/Validators) - lists all available validators, how to use them and how to create your own.
 - [Multiple Selection](https://github.com/kjczarne/mkcommit/wiki/Multiple-Selection) - describes how to handle `Keyword` lists and other arbitrary objects with `CommaSeparatedList`.
 - [Suites](https://github.com/kjczarne/mkcommit/wiki/Suites) - describes how to prepare your own reusable suites that can be shared between projects. Also describes how to use the built-in `semantic` suite.
-- [Hooks](https://github.com/kjczarne/mkcommit/wiki/Hooks) - describes how to use the `pre_commit` function definition to enable `mkcommit -x` hook mode.
+- [Hooks](https://github.com/kjczarne/mkcommit/wiki/Hooks) - describes how to use the `on_commit` function definition to enable `mkcommit -x` hook mode.
 - [Using Editors](https://github.com/kjczarne/mkcommit/wiki/Using-Editors) - prototypical functionality of triggering editors while editing longer commit messages
 - [Interacting with Git](https://github.com/kjczarne/mkcommit/wiki/Interacting-with-Git) - guides on how to interact with `git` directly
 
