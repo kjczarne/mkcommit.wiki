@@ -7,7 +7,40 @@ A slightly more complex situation is when you want to:
 
 For this purpose standard Git Hooks could be used but for convenience we've created a way for you to run `mkcommit` as a hook.
 
-Because this is a completely different paradigm of operation, apart from `commit` function you will have to define a separate `pre_commit` function to define how you want to validate textual commit messages. Luckily you can reuse most of the functionality already available:
+Because this is a completely different paradigm of operation, apart from `commit` function you will have to define a separate `pre_commit` function to define how you want to validate textual commit messages.
+
+## Example with Semantic Commits
+
+Existing suites like `mkcommit.suites.semantic` have a built-in set of `pre_commit` validators. The pattern you should be using is raising a `ValidationFailedException` each time the commit message fails to comply with some particular rule:
+
+```python
+from mkcommit import CommitMessage, to_stdout, ValidationFailedException
+from mkcommit.suites import semantic
+
+def commit():
+    return CommitMessage(semantic.default_short())
+
+def pre_commit(msg: CommitMessage):
+    if not semantic.is_semantic(msg.first_line):
+        raise ValidationFailedException(
+            "The commit message is not a valid Semantic Commit message"
+        )
+    if not semantic.has_short_commit_msg_proper_length(msg.first_line):
+        raise ValidationFailedException(
+            "The description following the Semantic Commit keyword is "
+            "too long. Should be at most 55 characters long."
+        )
+
+if __name__ == "__main__":
+    to_stdout(commit())
+```
+
+- `semantic.is_semantic()` simply checks whether the provided message is in the form of `{keyword}({scope}): {description}`.
+- `semantic.has_short_commit_msg_proper_length` extracts the `{description}` portion from the original commit message and checks if it doesn't exceed 55 characters in length.
+
+## Extended example
+
+As always, you can use existing building blocks (validators in particular) to define your own validation steps for externally-fed commit messages in the `pre_commit` definition:
 
 ```python
 from mkcommit import CommitMessage, to_stdout, ask, ValidationFailedException
