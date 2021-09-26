@@ -72,10 +72,28 @@ In the example above, `pre_commit` provides a validation procedure for a commit 
 
 ## Using `mkcommit` as a Git Hook
 
-When `mkcommit` is called with `-x "some commit message"` argument, the provided commit message will be fed into `pre_commit` function and validated according to your own definition of `pre_commit`. Hence you can simply add the following call to the `pre-commit` Git Hook script in `.git/hooks`:
+When `mkcommit` is called with `-x "some commit message"` argument, the provided commit message will be fed into `pre_commit` function and validated according to your own definition of `pre_commit`. Hence you can simply add the following call to the `commit-msg` Git Hook script in `.git/hooks`.
 
-```bash
-mkcommit -x "$(cat ./.git/COMMIT_EDITMSG)"
-```
+1. Create or open the exisitng `./.git/hooks/commit-msg` hook in your repo.
+2. Append the `mkcommit` hook call to the end of the file:
 
-This will load the contents of the `COMMIT_EDITMSG` file where the commit message is stored, create a `CommitMessage` instance from raw input and feed this instance to the `pre_commit` function.
+    ```bash
+    #!/usr/bin/env bash
+    mkcommit -x "$(cat $1)" --autoselect
+    ```
+
+    Note: shebang (`#!/usr/bin/env bash`) should be placed only at the very top of the file.
+
+    - `--autoselect` flag will automatically select the first found `*.mkcommit.py` file as the associated config.
+    - You can use an explicit file path using the `-f` flag, e.g.
+
+    ```bash
+    #!/usr/bin/env bash
+    mkcommit -x "$(cat $1)" -f ".mkcommit.py"
+    ```
+
+3. You might also need to run `chmod +x ./.git/hooks/commit-msg` to mark the hook script as executable. If you're setting this up on Windows, make sure you run this command from within Git Bash at the root of your repository.
+
+### How it works
+
+`mkcommit -x "$(cat $1)"` command will load the contents of the `COMMIT_EDITMSG` file (the path is under `$1` in the `commit-msg` hook) where the commit message is stored, create a `CommitMessage` instance from raw input and feed this instance to the `pre_commit` function.
