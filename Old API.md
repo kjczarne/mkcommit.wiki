@@ -14,7 +14,7 @@ Take a look at the following:
 from mkcommit import CommitMessage, to_stdout
 from mkcommit.suites import semantic
 
-c = CommitMessage(semantic.default_short())
+c = CommitMessage(semantic.default_short(), semantic.default_long())
 
 if __name__ == "__main__":
     to_stdout(c)
