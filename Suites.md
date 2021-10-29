@@ -36,6 +36,56 @@ if __name__ == "__main__":
     to_stdout(commit())
 ```
 
+## Using Conventional Commits
+
+Conventional commits are the most widely used in the open-source community.
+
+Conventional commits suite extends the definition of `semantic` suite and disallows having multiple descriptors in a commit message. For example `feat(scope), fix: message` is valid in `semantic` suite but not in `conventional` suite.
+
+It also extends the definition of the possible keywords to choose from.
+
+**It is recommended as the first sensible default for new projects**.
+
+```python
+from mkcommit import CommitMessage, to_stdout
+from mkcommit.suites import conventional
+
+def commit():
+    return CommitMessage(*conventional.default())
+
+if __name__ == "__main__":
+    to_stdout(commit())
+```
+
+Note `*conventional.default()` notation unpacks the short and the long commit message portions into the `CommitMessage` wrapper.
+
+## Using Technica Commits
+
+At Technica Engineering we're using a modified `semantic` suite, where it will almost always be prepended by a Jira Ticket identifier and committer's initials. If your `git config` is set up properly your initials are automatically injected from `git config`. The typical config used at Technica looks like this:
+
+```python
+from mkcommit import CommitMessage, to_stdout, Project
+from mkcommit.suites import technica
+
+def commit():
+    project = Project("Some project", "SOMEPROJ")
+
+    return CommitMessage(
+        technica.default_short(project, ticket_first=True),
+        technica.default_long()
+    )
+
+def on_commit(msg: CommitMessage):
+    technica.is_technica(msg.first_line)
+
+if __name__ == "__main__":
+    to_stdout(commit())
+```
+
+The message looks typically like `[SOMEPROJ-123/KrCz] feat: something`. Since many teams invert the order of these two elements in the beginning we provide the `ticket_first` flag which is by default `False`. If you remove it from the example above, you'll end up with messages like: `[KrCz/SOMEPROJ-123] feat: something`.
+
+The ticket number will be prefilled with `SOMEPROJ-` and the developer only needs to type in the integers of the Jira Ticket number for an associated project.
+
 ## Creating and Proposing Suites
 
 When you want to propose a new suite, open a GitHub issue. In general a suite should define two functions:
