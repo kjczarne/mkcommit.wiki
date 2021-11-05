@@ -2,7 +2,7 @@
 
 [Visual Studio Code](https://code.visualstudio.com/) is a brilliant open-source code editor with a multitude of plugins.
 
-VSCode allows you to configure _tasks_, small reusable commands that can be triggered _by the editor_. This way instead of typing commands every single time, you can simply do `Ctrl+Shift+P -> Run Task -> mkcommit`. On Mac, that would be `Ctrl+Shift+P -> Run Task -> mkcommit`.
+VSCode allows you to configure _tasks_, small reusable commands that can be triggered _by the editor_. This way instead of typing commands every single time, you can simply do `Ctrl+Shift+P -> Run Task -> mkcommit`. On Mac, that would be `Cmd+Shift+P -> Run Task -> mkcommit`.
 
 You can add `mkcommit` commands as VSCode tasks in your projects. Open your `.vscode/tasks.json` and add the following to the task list:
 
